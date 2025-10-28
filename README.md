@@ -9,63 +9,80 @@ Sistema bancario completo construido con Rust, TigerBeetle, PostgreSQL y React.
 - **Axum** - Framework web
 - **TigerBeetle** - Base de datos contable distribuida
 - **PostgreSQL** - Base de datos relacional
+- **JWT** - Autenticación
 
 ### Frontend
-- **React** - UI Framework
+- **Vite + React** - UI Framework
 - **TypeScript** - Lenguaje tipado
-- **Vite** - Build tool
 - **Tailwind CSS** - Estilos
 
-## 📋 Requisitos
+## 📋 Requisitos Previos
 
-- Docker & Docker Compose
-- Rust 1.70+ (para desarrollo local)
-- Node.js 18+ (para desarrollo local)
+- **Docker Desktop** instalado y corriendo
+- **Docker Compose** (incluido en Docker Desktop)
 
-## 🛠️ Instalación
+## 🛠️ Instalación Rápida
 
-### 1. Clonar el repositorio
-```bash
-git clone https://github.com/Cace022/sistema-bancario-prueba.git
-cd sistema-bancario-prueba
+### 🪟 Windows (Opción RAR)
+
+1. **Descarga** el archivo `Troya.rar` desde [Releases](https://github.com/Cace022/sistema-bancario-prueba/releases)
+2. **Descomprime** el archivo
+3. **Abre PowerShell** en la carpeta descomprimida
+
+⚠️ **IMPORTANTE**: Si ya creaste contenedores con este proyecto antes, elimínalos primero:
+```powershell
+# Detener y eliminar contenedores anteriores
+docker-compose down -v
+
+# Limpiar volúmenes si es necesario
+docker volume prune -f
 ```
 
-### 2. Configurar variables de entorno
-```bash
-cp .env.example .env
-# Edita .env con tus configuraciones
-```
-
-### 3. Levantar con Docker
-```bash
+4. **Ejecuta**:
+```powershell
 docker-compose up -d
 ```
 
-### 4. Acceder a la aplicación
-- **Frontend**: http://localhost:5173
-- **API**: http://localhost:5000
-- **PostgreSQL**: localhost:5432
-- **TigerBeetle**: localhost:3000
+5. **Accede a**:
+   - Frontend: http://localhost:5173
+   - API: http://localhost:5000
+
+---
+
+### 🐧 Linux / Mac (desde Git)
+```bash
+# Clonar repositorio
+git clone https://github.com/Cace022/sistema-bancario-prueba.git
+cd sistema-bancario-prueba
+
+# Limpiar contenedores previos (si existen)
+docker-compose down -v
+
+# Configurar variables de entorno
+cp .env.example .env
+
+# Levantar servicios
+docker-compose up -d
+```
 
 ## 📁 Estructura del Proyecto
 ```
 troya/
-├── src/                    # Código Rust del backend
+├── src/                    # Backend Rust
 │   ├── handlers/          # Controladores de rutas
 │   ├── services/          # Lógica de negocio
 │   ├── models/            # Modelos de datos
 │   ├── routes/            # Definición de rutas
-│   └── middleware/        # Middleware de autenticación
+│   └── middleware/        # Autenticación JWT
 ├── frontend/
-│   └── vite-project/      # Aplicación React
+│   └── vite-project/      # Frontend React + Vite
 │       ├── src/
 │       │   ├── components/
 │       │   └── pages/
 │       └── package.json
-├── docker-compose.yml     # Configuración de servicios
-├── Dockerfile             # Imagen del backend
-├── Dockerfile.frontend    # Imagen del frontend
-└── README.md
+├── docker-compose.yml
+├── Dockerfile
+└── Dockerfile.frontend
 ```
 
 ## 🔑 Funcionalidades
@@ -76,10 +93,10 @@ troya/
 - ✅ Logout
 - ✅ Refresh token
 
-### Cuentas
-- ✅ Creación automática de cuenta al registrarse
-- ✅ Consulta de balance
-- ✅ Visualización de ID de cuenta
+### Cuentas Bancarias
+- ✅ Creación automática al registrarse
+- ✅ Consulta de balance en tiempo real
+- ✅ Visualización de ID de cuenta (UUID)
 
 ### Transacciones
 - ✅ Depósitos
@@ -87,44 +104,49 @@ troya/
 - ✅ Transferencias entre cuentas
 - ⚠️ Historial de transacciones (en desarrollo)
 
-## 🧪 Testing
-```bash
-# Backend
-cargo test
-
-# Frontend
-cd frontend/vite-project
-npm test
-```
-
-## 📝 Variables de Entorno
-
-Ver `.env.example` para la lista completa de variables requeridas.
-
 ## 🐛 Troubleshooting
 
 ### TigerBeetle no arranca
 ```bash
 docker-compose down -v
-docker volume rm troya_tigerbeetle_data
+docker volume rm sistema-bancario-prueba_tigerbeetle_data
 docker-compose up -d
 ```
 
-### Frontend no se actualiza
+### Frontend no recarga cambios
 ```bash
 docker-compose restart frontend
-# En el navegador: Ctrl + Shift + R
+# En navegador: Ctrl + Shift + R (recarga forzada)
 ```
+
+### Error "port already in use"
+```bash
+# Ver qué está usando el puerto
+docker ps
+
+# Detener todo
+docker-compose down
+
+# Volver a levantar
+docker-compose up -d
+```
+
+### Limpiar todo y empezar de cero
+```bash
+docker-compose down -v
+docker system prune -af
+docker volume prune -f
+docker-compose up -d
+```
+
+## 📝 Variables de Entorno
+
+El archivo `.env.example` contiene todas las variables necesarias. Copia y modifica según necesites.
 
 ## 📄 Licencia
 
 MIT
 
-## 👥 Autor
+## 👤 Autor
 
-- [@Cace022](https://github.com/Cace022)
-
-## 🙏 Agradecimientos
-
-- TigerBeetle por su increíble base de datos contable
-- La comunidad de Rust
+[@Cace022](https://github.com/Cace022)
