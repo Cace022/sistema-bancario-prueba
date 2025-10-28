@@ -1,0 +1,25 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copia archivos de configuración
+COPY ./frontend/vite-project/package*.json ./
+
+# Instala dependencias
+RUN npm install
+
+# Copia el resto del código
+COPY ./frontend/vite-project .
+
+# ✅ Asegurar permisos correctos para node_modules
+RUN chown -R node:node /app && \
+    chmod -R 755 /app/node_modules/.bin
+
+# ✅ Cambiar al usuario node (no root)
+USER node
+
+# Expone el puerto de Vite
+EXPOSE 5173
+
+# Ejecuta Vite
+CMD ["npx", "vite", "--host", "0.0.0.0"]

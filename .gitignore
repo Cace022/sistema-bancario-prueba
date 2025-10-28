@@ -1,0 +1,13 @@
+﻿target/
+node_modules/
+.env
+Cargo.lock
+*.log
+dist/
+build/
+.vite/
+postgres_data/
+tigerbeetle_data/
+.DS_Store
+Thumbs.db
+*.pdb
